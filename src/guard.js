@@ -27,10 +27,20 @@ export function drawGuard(ctx, enemy, hit=null, size=40, stride=0, theme=null, a
   ctx.fillStyle='#1b2333';ctx.fillRect(-7,9-foot,5,3);ctx.fillRect(3,9+foot,5,3);
   polygon(palette.armor,[[-8,-2],[8,-2],[6,8],[-6,8]]);
   polygon(palette.armorLight,[[-6,-1],[0,2],[6,-1],[4,5],[-4,5]]);
-  // Angular helmet, rose crystal crest, visor: a distinct chibi silhouette.
-  polygon(palette.helmet,[[-10,-10],[-7,-15],[-3,-13],[0,-16],[3,-13],[7,-15],[10,-10],[9,1],[5,3],[-5,3],[-9,1]]);
-  polygon(palette.helmetShade,[[-8,-10],[-5,-13],[0,-11],[5,-13],[8,-10],[7,-1],[0,2],[-7,-1]]);
-  polygon(palette.crest,[[-2,-12],[0,-16],[2,-12],[0,-8]]);
+  // Original regional silhouettes, within the existing head bounds.
+  if(theme?.id==='mist') {
+    polygon(palette.helmet,[[-8,-10],[-4,-13],[-2,-16],[6,-16],[2,-12],[8,-9],[8,1],[4,3],[-4,3],[-8,1]]);
+    polygon(palette.helmetShade,[[-6,-9],[-2,-11],[2,-11],[6,-8],[6,-1],[0,2],[-6,-1]]);
+    polygon(palette.crest,[[-2,-12],[-1,-15],[5,-16],[1,-12],[0,-8]]);
+  } else if(theme?.id==='amber') {
+    polygon(palette.helmet,[[-10,-9],[-10,-13],[-6,-13],[-6,-15],[-2,-15],[-2,-16],[2,-16],[2,-15],[6,-15],[6,-13],[10,-13],[10,-9],[8,1],[4,3],[-4,3],[-8,1]]);
+    polygon(palette.helmetShade,[[-8,-9],[-5,-11],[5,-11],[8,-9],[6,-1],[0,2],[-6,-1]]);
+    polygon(palette.crest,[[-8,-12],[-5,-12],[-5,-14],[-1,-14],[0,-15],[1,-14],[5,-14],[5,-12],[8,-12],[3,-9],[-3,-9]]);
+  } else {
+    polygon(palette.helmet,[[-10,-10],[-7,-15],[-3,-13],[0,-16],[3,-13],[7,-15],[10,-10],[9,1],[5,3],[-5,3],[-9,1]]);
+    polygon(palette.helmetShade,[[-8,-10],[-5,-13],[0,-11],[5,-13],[8,-10],[7,-1],[0,2],[-7,-1]]);
+    polygon(palette.crest,[[-2,-12],[0,-16],[2,-12],[0,-8]]);
+  }
   polygon('#172032',[[-7,-6],[0,-4],[7,-6],[6,-1],[-6,-1]]);
   ctx.fillStyle=palette.eyes;ctx.fillRect(-5,-5,3,2);ctx.fillRect(2,-5,3,2);
   polygon(palette.badge,[[0,3],[3,5],[0,8],[-3,5]]);

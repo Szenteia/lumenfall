@@ -65,3 +65,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Változatos padlómozaikok · 2026-11-28
 
 [Lumenfall automation] A #58 ágon mindhárom környezet három eltérő padlómozaikot kapott, változatlan helyválasztással, mentésekkel és háttércache-sel. Részletek, 187 sikeres teszt és böngészős ellenőrzési korlát: [MOSAIC_VARIANTS.md](MOSAIC_VARIANTS.md). A főág és az éles oldal változatlan.
+
+## Eltérő őrzősisakok · 2026-11-29
+
+[Lumenfall automation] A #58 ágon a ködös és borostyán őrzők saját sisaksziluettet kaptak; a kristálysisak, a harci szabályok és mentések megmaradtak. A korábbi mozgás-/támadási animációk együtt működnek az új formákkal. [Tesztjegyzőkönyv](GUARD_HELMETS.md).
