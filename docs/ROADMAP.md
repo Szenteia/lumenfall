@@ -69,3 +69,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Eltérő őrzősisakok · 2026-11-29
 
 [Lumenfall automation] A #58 ágon a ködös és borostyán őrzők saját sisaksziluettet kaptak; a kristálysisak, a harci szabályok és mentések megmaradtak. A korábbi mozgás-/támadási animációk együtt működnek az új formákkal. [Tesztjegyzőkönyv](GUARD_HELMETS.md).
+
+## Kétcsarnokos pályaprototípus · 2026-11-30
+
+[Lumenfall automation] A #58 ágon külön twin-hall-v1 generátor készült: 25×19, négy terem, két független út a keleti kincsteremhez. Még nincs a játszható futamokba kötve; az alapértelmezett hall-v1/rules4 és minden mentés változatlan. [Leírás, tesztek és előnézet](TWIN_HALL.md).
