@@ -1,6 +1,6 @@
 import {isDayId} from './daily.js';
 
-// Prototype identity, not a supported runtime/save rulesVersion.
+// Stable generator identity; runtime rulesVersion 5 selects this layout.
 export const TWIN_HALL_GENERATOR_VERSION='twin-hall-v1';
 export const TWIN_HALL_SIZE=Object.freeze({width:25,height:19});
 export function generateTwinHallDungeon(dayId){

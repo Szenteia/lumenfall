@@ -31,7 +31,7 @@ test('Real main refreshes theme and cached map for all three imports, legacy and
   const panel=nodes.aside.children[0],dialog=doc.body.children[0];
   async function load(s){panel.children[2].onclick();const text=exportSave(s).text,input=dialog.children[2].children[0];input.files=[{size:text.length,text:async()=>text}];await input.onchange();dialog.children[4].onclick();assert.equal(frames.size,0);assert.deepEqual(JSON.parse(storage.value),s);const layout=expeditionSize(s);assert.equal(nodes['#game'].width,layout.width*40);assert.equal(nodes['#game'].height,layout.height*40);assert.ok(nodes['#expedition'].textContent.endsWith(environmentFor(s.dayId).name));assertGate();}
   const days=new Map();for(let i=1;i<=28;i++){const d=`2026-11-${String(i).padStart(2,'0')}`;days.set(environmentFor(d).id,d);}assert.equal(days.size,3);
-  for(const rulesVersion of [2,4,3,2])for(const day of days.values()){
+  for(const rulesVersion of [2,4,5,3,2])for(const day of days.values()){
    const s=game(day,rulesVersion);colors.length=0;await load(s);assertPalette(day);assert.match(nodes['#expedition'].textContent,new RegExp(day));
    touches[1].onclick();const before=builds,saved=storage.value,writeCount=writes,label=nodes['#expedition'].textContent;assert.equal(frames.size,1);
    colors.length=0;now+=90;let fs=[...frames.values()];frames.clear();fs.forEach(f=>f());assertGate();assertPalette(day);assert.equal(builds,before);assert.equal(writes,writeCount);assert.equal(storage.value,saved);assert.equal(nodes['#expedition'].textContent,label);

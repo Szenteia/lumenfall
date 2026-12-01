@@ -39,5 +39,5 @@ test('Expanded expedition extraction banks recovered loot and survives export/im
  const s=createGame({dayId:'2026-11-19',rulesVersion:3});s.loot=60;s.bank=10;
  extract(s);assert.equal(s.status,'extracted');assert.equal(s.bank,70);
  assert.deepEqual(importSave(exportSave(s).text),s);
- const next=nextRun(s,{dayId:'2026-11-20'});assert.equal(next.bank,70);assert.equal(next.rulesVersion,4);
+ const next=nextRun(s,{dayId:'2026-11-20'});assert.equal(next.bank,70);assert.equal(next.rulesVersion,5);
 });

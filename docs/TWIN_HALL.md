@@ -26,3 +26,7 @@ node scripts/preview-twin-hall.mjs /tmp/lumenfall-twin-preview
 A CANVAS_MODULE környezeti változóval megadható egy már telepített Canvas modul abszolút fájlútvonala is. A script kilenc 1000×760-as képet, kilenc 350 px széles kicsinyítést és egy kontaktlapot ír. Nem változtatja a játékot, és nem igényel új alkalmazásfüggőséget.
 
 A képek nem valódi mobil- vagy böngészőtesztek. Fizikai eszközön teljesítményt nem mértem. A játszható bekötés, új szabályverzió és mentési tesztek külön későbbi lépés; merge/élesítés nem történt.
+
+## Bekötés · 2026-12-01
+
+[Lumenfall automation] A fenti november 30-i állapot történeti leírás. A generátor most rulesVersion 5-ként az új futamok alapja; kimenete és snapshotjai változatlanok. A rules4/hall-v1 és a korábbi mentések megmaradnak. [Játszható integráció és ellenőrzési korlátok](INTEGRATION_2026-12-01.md).

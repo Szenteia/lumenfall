@@ -73,3 +73,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Kétcsarnokos pályaprototípus · 2026-11-30
 
 [Lumenfall automation] A #58 ágon külön twin-hall-v1 generátor készült: 25×19, négy terem, két független út a keleti kincsteremhez. Még nincs a játszható futamokba kötve; az alapértelmezett hall-v1/rules4 és minden mentés változatlan. [Leírás, tesztek és előnézet](TWIN_HALL.md).
+
+## Játszható kétcsarnokos pálya · 2026-12-01
+
+[Lumenfall automation] A #58 ágon az új expedíció rulesVersion 5-tel a 25×19-es twin-hall-v1 pályán indul. Az északi és déli út a keleti kincsteremhez vezet; a korábbi mentések saját térképpel folytathatók. 196 sikeres teszt, böngészős ellenőrzési korlát és kiadási állapot: [integrációs jegyzőkönyv](INTEGRATION_2026-12-01.md). A main és az éles oldal nem változott.
