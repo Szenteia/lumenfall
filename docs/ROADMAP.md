@@ -77,3 +77,8 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Játszható kétcsarnokos pálya · 2026-12-01
 
 [Lumenfall automation] A #58 ágon az új expedíció rulesVersion 5-tel a 25×19-es twin-hall-v1 pályán indul. Az északi és déli út a keleti kincsteremhez vezet; a korábbi mentések saját térképpel folytathatók. 196 sikeres teszt, böngészős ellenőrzési korlát és kiadási állapot: [integrációs jegyzőkönyv](INTEGRATION_2026-12-01.md). A main és az éles oldal nem változott.
+
+
+## 2026-12-02 — Saját céhzászlók (#76)
+
+[Lumenfall automation] Három környezethez három eredeti, statikus céhzászló; legfeljebb négy determinisztikus faldekoráció, fényektől külön cellán. Háttércache-integráció és rules1–5 mentéskompatibilitás: 199/199 teszt sikeres. Natív Canvas képek ellenőrizve 360 px és desktop méretben; a böngészőpróbát hiányzó Chromium bináris blokkolja. Részletek: [WALL_BANNERS.md](WALL_BANNERS.md). A #58 integrációs PR része, nincs automatikus merge vagy élesítés.
