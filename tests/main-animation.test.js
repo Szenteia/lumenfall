@@ -5,13 +5,13 @@ import {createGame,W,H} from '../src/game.js';
 import {exportSave} from '../src/transfer.js';
 
 test('Real main animates only successful direction actions; frames never write HUD/save or advance turns; modal and run changes cancel',async()=>{
- let trails=0,domWrites=0,time=0,id=0,storageWrites=0;const frames=new Map(),events={},nodes={},translations=[],rectangles=[],eyes=[];
+ let trails=0,lanternAngle=0,domWrites=0,time=0,id=0,storageWrites=0;const frames=new Map(),events={},nodes={},translations=[],rectangles=[],eyes=[];
  class Node{
   constructor(){this.children=[];this.listeners={};this.dataset={};this.open=false;this.classList={toggle(){}};this.ownerDocument=doc;}
   set textContent(v){this.text=v;domWrites++;} get textContent(){return this.text;}
   append(...c){this.children.push(...c);} before(p){this.panel=p;} setAttribute(){} focus(){}
   addEventListener(n,fn){this.listeners[n]=fn;} showModal(){this.open=true;} close(){this.open=false;this.listeners.close?.();}
-  getContext(){return new Proxy({},{get:(o,n)=>n in o?o[n]:(...args)=>{if(n==='clearRect')trails=0;if(n==='fill'&&o.fillStyle==='#7fe3cf')trails++;if(n==='clearRect')eyes.length=0;if(n==='fillRect'&&o.fillStyle==='#183347')eyes.push(args);if(n==='translate')translations.push(args);if(n==='fillRect')rectangles.push(args);}});}
+  getContext(){return new Proxy({},{get:(o,n)=>n in o?o[n]:(...args)=>{if(n==='clearRect'){trails=0;lanternAngle=0;translations.length=0;}if(n==='rotate'&&Math.abs(args[0])<=.15)lanternAngle=args[0];if(n==='fill'&&o.fillStyle==='#7fe3cf')trails++;if(n==='clearRect')eyes.length=0;if(n==='fillRect'&&o.fillStyle==='#183347')eyes.push(args);if(n==='translate')translations.push(args);if(n==='fillRect')rectangles.push(args);}});}
  }
  const doc={hidden:false,createElement:()=>new Node(),querySelector:s=>nodes[s],querySelectorAll:()=>touches,addEventListener:(n,f)=>events[n]=f};doc.body=new Node();
  for(const n of ['game','wait','extract','paused','expedition','health','loot','bank','log','next','heal','pause','saveState','resume'])nodes['#'+n]=new Node();nodes.aside=new Node();
@@ -26,12 +26,12 @@ test('Real main animates only successful direction actions; frames never write H
  try{
   await import('../src/main.js?animation-contract');assert.equal(frames.size,0);
   events.keydown({key:'ArrowRight',preventDefault(){}});assert.equal(JSON.parse(storage.value).x,3);assert.equal(JSON.parse(storage.value).turn,1);assert.equal(frames.size,1);
-  const saved=storage.value,writes=storageWrites,hud=domWrites;rectangles.length=0;tick(45);
+  const saved=storage.value,writes=storageWrites,hud=domWrites;rectangles.length=0;tick(45);assert.equal(lanternAngle,.15);
   assert.ok(rectangles.some(r=>r.join(',')==='-6,12,4,5'));assert.ok(rectangles.some(r=>r.join(',')==='3,8,4,5'));tick(90);
-  assert.deepEqual(translations.at(-2),[120,260]); // interpolated x=2.5 cell center, then local bob
+  assert.deepEqual(translations.filter(([x,y])=>!((x===-10.5&&y===2)||(x===10.5&&y===-2))).at(-2),[120,260]); // interpolated x=2.5 cell center, then local bob
   assert.equal(storage.value,saved);assert.equal(storageWrites,writes);assert.equal(domWrites,hud);
   touches[3].onclick();assert.equal(JSON.parse(storage.value).x,2);assert.equal(JSON.parse(storage.value).turn,2);assert.equal(frames.size,1);
-  nodes['#pause'].onclick();assert.equal(frames.size,0);const paused=storage.value;touches[1].onclick();assert.equal(storage.value,paused);nodes['#resume'].onclick();
+  nodes['#pause'].onclick();assert.equal(frames.size,0);assert.equal(lanternAngle,0);const paused=storage.value;touches[1].onclick();assert.equal(storage.value,paused);nodes['#resume'].onclick();
   touches[1].onclick();const transfer=nodes.aside.children[0],dialog=doc.body.children[0];transfer.children[2].onclick();assert.equal(frames.size,0);
   async function load(s){const text=exportSave(s).text,input=dialog.children[2].children[0];input.files=[{size:text.length,text:async()=>text}];await input.onchange();dialog.children[4].onclick();assert.equal(frames.size,0);}
   const attack=world();attack.enemies=[{x:3,y:6,hp:4}];await load(attack);touches[1].onclick();assert.equal(frames.size,1);assert.equal(JSON.parse(storage.value).x,2);assert.equal(JSON.parse(storage.value).enemies.length,0);
@@ -70,7 +70,7 @@ test('Real main animates only successful direction actions; frames never write H
   const blocked=world();blocked.x=1;transfer.children[2].onclick();await load(blocked);const turn=JSON.parse(storage.value).turn;touches[3].onclick();assert.equal(frames.size,0);assert.equal(JSON.parse(storage.value).turn,turn);
   transfer.children[2].onclick();await load(world());nodes['#extract'].onclick();assert.equal(frames.size,0);touches[1].onclick();assert.equal(frames.size,0);nodes['#next'].onclick();assert.equal(frames.size,0);
   touches[1].onclick();assert.equal(frames.size,1);preference.matches=true;preferenceChanged();assert.equal(frames.size,0);touches[3].onclick();assert.equal(frames.size,0);
-  preference.matches=false;touches[1].onclick();assert.equal(frames.size,1);doc.hidden=true;events.visibilitychange();assert.equal(frames.size,0);assert.equal(nodes['#paused'].open,true);
+  preference.matches=false;touches[1].onclick();assert.equal(frames.size,1);doc.hidden=true;events.visibilitychange();assert.equal(frames.size,0);assert.equal(lanternAngle,0);assert.equal(nodes['#paused'].open,true);
   doc.hidden=false;nodes['#resume'].onclick();touches[3].onclick();nodes['#next'].onclick();assert.equal(frames.size,0);
  }finally{Object.assign(globalThis,old);}
 });

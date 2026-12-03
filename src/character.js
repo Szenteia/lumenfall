@@ -39,8 +39,12 @@ export function drawAdventurer(ctx, {x, y, dx = 0, dy = 1, bob = 0, swing = null
   drawAdventurerHead(ctx, dx, dy);
   shape('#f3cf7d',[[-3,1],[0,-1],[3,1],[0,4]]);
   // Compact lantern and sheathed blade stay within this cell when idle.
+  // Reuse the finite walking stride; pivot at the lantern's top centre.
+  ctx.save();
+  if(step!==0){ctx.translate(-10.5,2);ctx.rotate(step*.15);ctx.translate(10.5,-2);}
   ctx.strokeStyle='#e8c16a';ctx.lineWidth=1.5;ctx.strokeRect(-13,2,5,8);
   ctx.fillStyle='#ffe7a1';ctx.fillRect(-12,4,3,4);
+  ctx.restore();
   shape('#b8dee6',[[10,-1],[13,-6],[13,8],[11,10]]);
   ctx.fillStyle='#d9ad62';ctx.fillRect(8,7,7,2);
   if (swing !== null) {

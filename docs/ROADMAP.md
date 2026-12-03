@@ -82,3 +82,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## 2026-12-02 — Saját céhzászlók (#76)
 
 [Lumenfall automation] Három környezethez három eredeti, statikus céhzászló; legfeljebb négy determinisztikus faldekoráció, fényektől külön cellán. Háttércache-integráció és rules1–5 mentéskompatibilitás: 199/199 teszt sikeres. Natív Canvas képek ellenőrizve 360 px és desktop méretben; a böngészőpróbát hiányzó Chromium bináris blokkolja. Részletek: [WALL_BANNERS.md](WALL_BANNERS.md). A #58 integrációs PR része, nincs automatikus merge vagy élesítés.
+
+## Lámpáslengés · 2026-12-03
+
+[Lumenfall automation] A kalandozó lámpása a meglévő rövid járási animációhoz kapcsolódva finoman leng, megálláskor alaphelyzetbe tér. Csak kozmetikai változás, változatlan mentésekkel és háttércache-sel. 202/202 teszt sikeres; a valódi böngészőpróba hiányzó Chromium miatt nem futott. [Jegyzőkönyv](LANTERN_SWAY.md). A #58 PR része, merge és élesítés nélkül.
