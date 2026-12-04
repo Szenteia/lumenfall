@@ -86,3 +86,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Lámpáslengés · 2026-12-03
 
 [Lumenfall automation] A kalandozó lámpása a meglévő rövid járási animációhoz kapcsolódva finoman leng, megálláskor alaphelyzetbe tér. Csak kozmetikai változás, változatlan mentésekkel és háttércache-sel. 202/202 teszt sikeres; a valódi böngészőpróba hiányzó Chromium miatt nem futott. [Jegyzőkönyv](LANTERN_SWAY.md). A #58 PR része, merge és élesítés nélkül.
+
+## Oszlopos kétcsarnokos prototípus · 2026-12-04
+
+[Lumenfall automation] Külön pillared-twin-v1 generátor két belső, megkerülhető oszloppal; változatlan entitások és két járható fő út. Nincs futamindítási vagy mentésváltozás. 204 sikeres teszt; [jegyzőkönyv](PILLARED_TWIN.md). A #58 PR része, élesítés nélkül.
