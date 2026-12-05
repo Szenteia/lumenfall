@@ -90,3 +90,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Oszlopos kétcsarnokos prototípus · 2026-12-04
 
 [Lumenfall automation] Külön pillared-twin-v1 generátor két belső, megkerülhető oszloppal; változatlan entitások és két járható fő út. Nincs futamindítási vagy mentésváltozás. 204 sikeres teszt; [jegyzőkönyv](PILLARED_TWIN.md). A #58 PR része, élesítés nélkül.
+
+## Játszható oszlopos dungeon · 2026-12-05
+
+[Lumenfall automation] A #58 ágon az új futam rulesVersion 6 / pillared-twin-v1 pályán indul. A korábbi mentések saját térképpel folytathatók. 210 sikeres teszt; böngészőpróba hiányzó Chromium miatt nem futott. [Jegyzőkönyv](INTEGRATION_2026-12-05.md). Nincs merge vagy élesítés.

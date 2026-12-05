@@ -1,9 +1,10 @@
+import { generatePillaredTwinDungeon } from './pillared-twin-dungeon.js';
 import { generateTwinHallDungeon } from './twin-hall-dungeon.js';
 import { generateHallDungeon } from './hall-dungeon.js';
 import { generateExpandedDungeon } from './expanded-dungeon.js';
 export const W = 17, H = 13;
-export const RULES_VERSION = 5;
-export const SUPPORTED_RULES_VERSIONS = Object.freeze([1, 2, 3, 4, 5]);
+export const RULES_VERSION = 6;
+export const SUPPORTED_RULES_VERSIONS = Object.freeze([1, 2, 3, 4, 5, 6]);
 const dateFormatter = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -111,6 +112,7 @@ function generateRoomDungeon(dayId) {
 export function generateDungeon(dayId, rulesVersion=RULES_VERSION) {
   if(!isDayId(dayId))throw new RangeError('Invalid dungeon dayId');
   if(!SUPPORTED_RULES_VERSIONS.includes(rulesVersion))throw new RangeError('Unsupported dungeon rulesVersion');
+  if(rulesVersion===6){const {tiles,enemies,chests}=generatePillaredTwinDungeon(dayId);return {tiles,enemies,chests};}
   if(rulesVersion===5){const {tiles,enemies,chests}=generateTwinHallDungeon(dayId);return {tiles,enemies,chests};}
   if(rulesVersion===4){const {tiles,enemies,chests}=generateHallDungeon(dayId);return {tiles,enemies,chests};}
   if(rulesVersion===3){const {tiles,enemies,chests}=generateExpandedDungeon(dayId);return {tiles,enemies,chests};}

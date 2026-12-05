@@ -51,7 +51,7 @@ test('Real main animates actual guard moves after direction, wait and heal with 
   const killed=structuredClone(initial);killed.enemies=[{x:9,y:6,hp:4},{x:10,y:6,hp:8}];await load(killed);touches[1].onclick();assert.deepEqual(JSON.parse(storage.value).enemies,[{x:9,y:6,hp:8}]);assert.equal(guardOffsets().length,1);
   tick(time+180);assert.equal(frames.size,1);assert.ok(!drawing.slice(0,drawing.findLastIndex(c=>c[0]==='translate'&&c[1]===340&&c[2]===260)).some(c=>c[0]==='translate'&&c[1]>0&&c[1]<=40&&c[2]===0));tick(time+40);assert.equal(frames.size,0);
   // Actual main attack rendering: wait, heal, player step and surviving sword target.
-  for(const rulesVersion of [2,3,4,5])for(const mode of ['wait','heal','move','sword']){
+  for(const rulesVersion of [2,3,4,5,6])for(const mode of ['wait','heal','move','sword']){
    const s=world(),w=rulesVersion>=4?25:rulesVersion===3?21:17,h=rulesVersion>=4?19:rulesVersion===3?15:13;
    s.rulesVersion=rulesVersion;s.tiles=Array.from({length:w*h},(_,i)=>+(i%w===0||i%w===w-1||i<w||i>=w*(h-1)));
    s.x=8;s.y=6;s.hp=10;s.enemies=[{x:mode==='move'?10:9,y:6,hp:8}];await load(s);

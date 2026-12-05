@@ -8,7 +8,7 @@ import {drawDungeon,ENVIRONMENTS,createDungeonBackground,environmentFor} from '.
 import {exportSave,importSave} from '../src/transfer.js';
 const record=()=>{const calls=[];return {calls,ctx:new Proxy({},{get:(_,k)=>(...a)=>calls.push([k,...a]),set:(_,k,v)=>{calls.push([k,v]);return true;}})};};
 test('Banners are deterministic sparse wall landmarks, excluding lights across all rules and dates',()=>{
- for(const rulesVersion of [1,2,3,4,5])for(let day=1;day<=28;day++){
+ for(const rulesVersion of [1,2,3,4,5,6])for(let day=1;day<=28;day++){
   const s=createGame({dayId:`2026-12-${String(day).padStart(2,'0')}`,rulesVersion}),size=expeditionSize(s),before=JSON.stringify(s),lights=wallLights(s.tiles,size),b=wallBanners(Object.freeze(s.tiles),size);
   assert.ok(b.length>0&&b.length<=4);assert.deepEqual(wallBanners(s.tiles,size),b);
   for(const p of b){assert.equal(s.tiles[p.y*size.width+p.x],1);assert.ok(!lights.some(l=>l.x===p.x&&l.y===p.y));

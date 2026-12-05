@@ -36,5 +36,5 @@ test('Motion cancellation and reduced motion restore the lantern and leave no id
  const tick=t=>{now=t;const fs=[...queue.values()];queue.clear();fs.forEach(f=>f());};
  motion.begin(action);tick(45);assert.deepEqual(last.rotations,[.15]);const stale=[...queue.values()][0];motion.cancel();assert.deepEqual(last,render(base));assert.equal(queue.size,0);stale();assert.deepEqual(last,render(base));
  motion.begin(action);tick(90);reduced=true;tick(100);assert.deepEqual(last,render(base));assert.equal(queue.size,0);motion.begin(action);assert.equal(queue.size,0);
- for(const rulesVersion of [1,2,3,4,5]){const s=createGame({rulesVersion,dayId:'2026-12-03'}),before=JSON.stringify(s);render({...s,stride:1});assert.equal(JSON.stringify(s),before);assert.deepEqual(importSave(exportSave(s).text),s);}
+ for(const rulesVersion of [1,2,3,4,5,6]){const s=createGame({rulesVersion,dayId:'2026-12-03'}),before=JSON.stringify(s);render({...s,stride:1});assert.equal(JSON.stringify(s),before);assert.deepEqual(importSave(exportSave(s).text),s);}
 });

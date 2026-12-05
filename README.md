@@ -2,9 +2,9 @@
 
 SzenteiA saját, felülnézetes, taktikai dungeon játéka. Első játszható alap: 2026-10-21.
 
-## Integrációs változat · 2026-11-24
+## Integrációs változat · 2026-12-05
 
-Ez az ág egyesíti a 25×19-es, öttermes új expedíciót, a tematikus környezeti díszeket és a járó/támadó szereplőket. A régi 17×13-as és 21×15-ös mentések változatlan pályán folytathatók; csak új futam vált rulesVersion 4-re, a kincstár megtartásával. Ez PR-ban ellenőrzésre váró változat: a main és az éles oldal nem frissült automatikusan. A közös változat a falárnyékokat, sarokdíszeket, irányfüggő karakterfejet és kardcsapás-fénycsíkot is tartalmazza. Források és ellenőrzések: [INTEGRATION_2026-11-26.md](docs/INTEGRATION_2026-11-26.md).
+Ez az ág egyesíti a 25×19-es, oszlopos kétcsarnokos új expedíciót, a tematikus környezeti díszeket és a járó/támadó szereplőket. A régi 17×13-as és 21×15-ös mentések változatlan pályán folytathatók; csak új futam vált rulesVersion 6-ra, a kincstár megtartásával. Ez PR-ban ellenőrzésre váró változat: a main és az éles oldal nem frissült automatikusan. A közös változat a falárnyékokat, sarokdíszeket, irányfüggő karakterfejet és kardcsapás-fénycsíkot is tartalmazza. Források és ellenőrzések: [INTEGRATION_2026-12-05.md](docs/INTEGRATION_2026-12-05.md).
 
 ## Mozgás és kardcsapás előnézete
 
@@ -68,9 +68,9 @@ Minden új expedíció a magyar naptári nap (Europe/Budapest, téli/nyári idő
 
 A mentés teljes futamállapotot tárol: éjfél után sem változik meg a folyamatban lévő térképed. Korábbi napi expedíció gyakorlóként folytatható; az új expedíció már az aktuális naphoz tartozik. A régi v1-es mentések automatikusan gyakorló mentésként folytatódnak, a pálya, a szereplők és a céhkincstár megmarad. Az eredeti localStorage kulcs változatlan.
 
-`src/daily.js`: napazonosító és verziózott pályagenerátor. `src/save.js`: mentés-visszaállítás és v1 kompatibilitás. Az új, 2-es pályaszabály három, legalább 3×3-as termet kapcsol össze szűk, elágazó folyosókkal; a napi seed változtatja a termek méretét/helyét és a folyosók nyomvonalát. A 17×13 pályaméret egyelőre megmarad. Az 1-es falelhelyezés explicit generátorverzióval továbbra is reprodukálható.
+`src/daily.js`: napazonosító és verziózott pályagenerátor. `src/save.js`: mentés-visszaállítás és v1 kompatibilitás. Az új, 2-es pályaszabály három, legalább 3×3-as termet kapcsol össze szűk, elágazó folyosókkal; a napi seed változtatja a termek méretét/helyét és a folyosók nyomvonalát. A 2-es szabály mérete 17×13; az új, 6-os szabályé 25×19. Az 1-es falelhelyezés explicit generátorverzióval továbbra is reprodukálható.
 
-A korábbi 1-es pályaszabályú napi mentések az eredeti teljes térképpel és haladással folytathatók. Azonos napon is „korábbi pályaszabály” jelzésű gyakorlók; csak új expedíció vált az aktuális napra és 2-es pályaszabályra, a bank megőrzésével. A mentésformátum version=2 értéke változatlan. Részletek és integrációs terv: [termek és folyosók](docs/ROOM_DUNGEONS.md).
+A korábbi 1-es pályaszabályú napi mentések az eredeti teljes térképpel és haladással folytathatók. Azonos napon is „korábbi pályaszabály” jelzésű gyakorlók; csak új expedíció vált az aktuális napra és 6-os pályaszabályra, a bank megőrzésével. A mentésformátum version=2 értéke változatlan. Részletek és integrációs terv: [termek és folyosók](docs/ROOM_DUNGEONS.md).
 
 ## Mentés átvitele másik eszközre
 
