@@ -16,7 +16,7 @@ test('Real main draws original guards and scopes hit feedback across actions, de
  const doc={hidden:false,createElement:()=>new Node(),querySelector:s=>nodes[s],querySelectorAll:()=>touches,addEventListener:(n,f)=>events[n]=f};doc.body=new Node();
  for(const n of ['game','wait','extract','paused','expedition','health','loot','bank','log','next','heal','pause','saveState','resume'])nodes['#'+n]=new Node();nodes.aside=new Node();
  const touches=['0,-1','1,0','0,1','-1,0'].map(dir=>{const n=new Node();n.dataset.dir=dir;return n;});
- const world=()=>{const s=createGame({dayId:'2026-10-29'});s.tiles=Array.from({length:W*H},(_,i)=>+(i%W===0||i%W===W-1||i<W||i>=W*(H-1)));s.enemies=[];s.chests=[];return s;};
+ const world=()=>{const s=createGame({rulesVersion:2,dayId:'2026-10-29'});s.tiles=Array.from({length:W*H},(_,i)=>+(i%W===0||i%W===W-1||i<W||i>=W*(H-1)));s.enemies=[];s.chests=[];return s;};
  const storage={value:JSON.stringify(world()),getItem(){return this.value;},setItem(k,v){storageWrites++;this.value=v;}};
  let preferenceChanged;const preference={matches:false,addEventListener(n,f){preferenceChanged=f;}};
  const values={document:doc,window:{addEventListener:(n,f)=>events[n]=f},localStorage:storage,
@@ -28,7 +28,7 @@ test('Real main draws original guards and scopes hit feedback across actions, de
   const transfer=nodes.aside.children[0],dialog=doc.body.children[0];
   async function load(s){transfer.children[2].onclick();const text=exportSave(s).text,input=dialog.children[2].children[0];input.files=[{size:text.length,text:async()=>text}];await input.onchange();dialog.children[4].onclick();assert.equal(frames.size,0);}
   const recoil=()=>drawing.some(c=>c[0]==='translate'&&Math.abs(c[1])+Math.abs(c[2])===2);
-  const impact=()=>drawing.filter(c=>c[0]==='lineTo'&&((Math.abs(c[1])===15&&c[2]===0)||(Math.abs(c[2])===15&&c[1]===0))).length;
+  const impact=()=>drawing.filter((c,i)=>c[0]==='lineTo'&&drawing[i-1]?.[0]==='moveTo'&&drawing[i-1][1]===c[1]*2/3&&drawing[i-1][2]===c[2]*2/3&&((Math.abs(c[1])===15&&c[2]===0)||(Math.abs(c[2])===15&&c[1]===0))).length;
   for(const [index,[dx,dy]]of [[0,-1],[1,0],[0,1],[-1,0]].entries())for(const hp of [4,8]){
    const s=world();s.x=8;s.y=6;s.enemies=[{x:8+dx,y:6+dy,hp}];await load(s);assert.equal(impact(),0);
    touches[index].onclick();const final=JSON.parse(storage.value),saved=storage.value,writeCount=storageWrites,hud=domWrites;
