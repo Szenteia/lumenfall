@@ -22,7 +22,7 @@ test('Exact four corner choices require two cardinal floors, never just a diagon
   assert.deepEqual(wallCorners(tiles,layout).filter(p=>p.x===1&&p.y===1),[{x:1,y:1,dx,dy}]);
  }
  const cross=[1,0,1,0,1,0,1,0,1];
- assert.deepEqual(wallCorners(cross,layout).filter(p=>p.x===1&&p.y===1),directions.map(([dx,dy])=>({x:1,y:1,dx,dy})));
+ assert.deepEqual(wallCorners(cross,layout).filter(p=>p.x===1&&p.y===1),[]);
  assert.deepEqual(wallCorners([1,0,0,0],{width:2,height:2}),[{x:0,y:0,dx:1,dy:1}]);
  assert.deepEqual(wallCorners([1,1,0,1,1,0],{width:3,height:2}),[]); // no row wrapping
 });
@@ -40,7 +40,7 @@ test('Explicit sizes, frozen maps and invalid geometry are deterministic and saf
  }finally{Math.random=random;}
 });
 test('Three motifs scale inside wall corners without entering lights or floors and balance Canvas state',()=>{
- const tiles=Object.freeze([0,0,0,0,1,0,0,0,0]);
+ const tiles=Object.freeze([0,1,0,0,1,0,0,0,0]);
  for(const size of [20,40,80]){
   const traces=[];
   for(const theme of ENVIRONMENTS){

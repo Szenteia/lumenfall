@@ -1,3 +1,4 @@
+import {pillarCells,drawPillar} from './pillars.js';
 import {wallBanners,drawWallBanner} from './wall-banners.js';
 import {drawWallCorners} from './wall-corners.js';
 import {drawFloorMosaics} from './floor-mosaics.js';
@@ -25,6 +26,7 @@ export function drawDungeon(ctx, tiles, theme, size=40, layout) {
   const grid=dungeonGrid(tiles,layout);
   if(!grid)return;
   const {width,height}=grid;
+  const pillars=new Set(pillarCells(tiles,layout).map(({x,y})=>y*width+x));
   const lights=new Set(wallLights(tiles,layout).map(({x,y})=>y*width+x));
   const banners=new Set(wallBanners(tiles,layout).map(({x,y})=>y*width+x));
   ctx.save();
@@ -35,7 +37,9 @@ export function drawDungeon(ctx, tiles, theme, size=40, layout) {
     const wall=tiles[y*width+x]===1,left=x*size,top=y*size,unit=size/40;
     ctx.save();ctx.translate(left,top);ctx.scale(unit,unit);
     ctx.fillStyle=wall?theme.wall:((x+y)%2?theme.floor:theme.floorAlt);ctx.fillRect(1,1,38,38);
-    if(wall) {
+    if(wall&&pillars.has(y*width+x)) {
+      drawPillar(ctx,theme);
+    } else if(wall) {
       ctx.fillStyle=theme.cap;ctx.fillRect(1,1,38,4);
       ctx.fillStyle=theme.edge;ctx.fillRect(1,35,38,4);
       line(theme.edge,[[2,21],[38,21]]);
@@ -58,8 +62,8 @@ export function drawDungeon(ctx, tiles, theme, size=40, layout) {
         line(theme.detail,[[4,11],[11,4]]);line(theme.detail,[[5,16],[16,5]]);
       }
     }
-    if(wall&&lights.has(y*width+x))drawWallLight(ctx,theme.id);
-    if(wall&&banners.has(y*width+x))drawWallBanner(ctx,theme.id);
+    if(wall&&!pillars.has(y*width+x)&&lights.has(y*width+x))drawWallLight(ctx,theme.id);
+    if(wall&&!pillars.has(y*width+x)&&banners.has(y*width+x))drawWallBanner(ctx,theme.id);
     ctx.restore();
   }
   drawWallCorners(ctx,tiles,theme,size,layout);
