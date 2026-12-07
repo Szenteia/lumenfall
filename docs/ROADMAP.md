@@ -94,3 +94,7 @@ A jelen ágon együtt szerepel a 21×15 négytermes gyűrűpálya, a három kör
 ## Játszható oszlopos dungeon · 2026-12-05
 
 [Lumenfall automation] A #58 ágon az új futam rulesVersion 6 / pillared-twin-v1 pályán indul. A korábbi mentések saját térképpel folytathatók. 210 sikeres teszt; böngészőpróba hiányzó Chromium miatt nem futott. [Jegyzőkönyv](INTEGRATION_2026-12-05.md). Nincs merge vagy élesítés.
+
+## Tematikus oszlopok · 2026-12-07
+
+[Lumenfall automation] Az izolált belső falmezők három környezethez illő oszloprajzot kapnak, a mentett térkép és játékszabályok módosítása nélkül. 215 sikeres teszt; natív Canvas előnézetek ellenőrizve, valódi böngészőpróba hiányzó Chromium miatt nem futott. [Jegyzőkönyv](THEMED_PILLARS.md). Külön PR a main ágra, automatikus merge nélkül.

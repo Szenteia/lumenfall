@@ -1,3 +1,4 @@
+import {isPillar} from './pillars.js';
 import {dungeonGrid} from './dungeon-grid.js';
 
 // Cosmetic geometry only. Outside the map is never considered floor.
@@ -7,7 +8,7 @@ export function wallCorners(tiles, layout) {
   for(let i=0;i<tiles.length;i++)if(tiles[i]!==0&&tiles[i]!==1)return [];
   const corners=[];
   for(let y=0;y<grid.height;y++)for(let x=0;x<grid.width;x++) {
-    if(tiles[y*grid.width+x]!==1)continue;
+    if(tiles[y*grid.width+x]!==1||isPillar(grid,tiles,x,y))continue;
     for(const [dx,dy] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
       if(grid.floorIndex(x+dx,y)>=0&&grid.floorIndex(x,y+dy)>=0)corners.push({x,y,dx,dy});
     }
