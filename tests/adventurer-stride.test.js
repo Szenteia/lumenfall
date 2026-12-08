@@ -12,7 +12,7 @@ test('Adventurer stride completes one cycle only during actual movement in every
   assert.equal(motionPose({...action,to:action.from},45).stride,0);
  }
 });
-test('Stride changes boots, cape and lantern only, preserving head, shadow and idle compatibility',()=>{
+test('Stride changes boots, cape, lantern and hair tips, preserving shadow and idle compatibility',()=>{
  const base=Object.freeze({x:2,y:6,dx:0,dy:1});const idle=trace(base);
  assert.deepEqual(trace({...base,stride:0}),idle);
  for(const invalid of [NaN,Infinity,-Infinity,'1',null])assert.deepEqual(trace({...base,stride:invalid}),idle);
@@ -25,8 +25,8 @@ test('Stride changes boots, cape and lantern only, preserving head, shadow and i
   // Ignore the independently tested lantern transform when comparing body commands.
   const body=cs=>{const start=cs.findIndex(c=>c[0]==='strokeStyle'&&c[1]==='#e8c16a');let first=start;while(first>0&&cs[first][0]!=='save')first--;const end=cs.findIndex((c,i)=>i>start&&c[0]==='restore');return [...cs.slice(0,first),...cs.slice(end+1)];};
   const original=body(idle),changes=body(calls).filter((c,i)=>JSON.stringify(c)!==JSON.stringify(original[i]));
-  assert.equal(changes.length,8); // six cape vertices and two boots
-  assert.ok(changes.every(c=>c[0]==='lineTo'||c[0]==='fillRect'));
+  assert.equal(changes.length,15); // six cape vertices, two boots and seven hair vertices
+  assert.ok(changes.every(c=>c[0]==='lineTo'||c[0]==='moveTo'||c[0]==='fillRect'));
   assert.equal(calls.filter(c=>c[0]==='save').length,calls.filter(c=>c[0]==='restore').length);
  }
  assert.deepEqual(trace({...base,swing:.5,stride:1}),trace({...base,swing:.5}));

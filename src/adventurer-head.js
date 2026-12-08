@@ -7,9 +7,13 @@ export function headView(dx, dy) {
   return 'front';
 }
 
-export function drawAdventurerHead(ctx, dx, dy) {
+export function drawAdventurerHead(ctx, dx, dy, stride = 0) {
   const view = headView(dx, dy);
+  const sway=Number.isFinite(stride)?Math.max(-1,Math.min(1,stride)):0;
   const shape = (color, points) => {
+    // Bend only the lower hair vertices; roots and face stay fixed.
+    if(color!=='#f4bd91'&&sway!==0)points=points.map(([x,y])=>
+      [x+(view==='left'?-1:1)*sway*Math.max(0,Math.min(1,(y+10)/10)),y]);
     ctx.fillStyle = color; ctx.beginPath();
     points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
     ctx.closePath(); ctx.fill();

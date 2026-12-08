@@ -36,7 +36,7 @@ export function drawAdventurer(ctx, {x, y, dx = 0, dy = 1, bob = 0, swing = null
   ctx.fillStyle='#172336';ctx.fillRect(-6,10+step*2,4,5);ctx.fillRect(3,10-step*2,4,5);
   shape('#e4e9ef',[[-6,0],[6,0],[5,9],[-5,9]]);
   ctx.fillStyle='#395472';ctx.fillRect(-5,7,10,3);
-  drawAdventurerHead(ctx, dx, dy);
+  drawAdventurerHead(ctx, dx, dy, step);
   shape('#f3cf7d',[[-3,1],[0,-1],[3,1],[0,4]]);
   // Compact lantern and sheathed blade stay within this cell when idle.
   // Reuse the finite walking stride; pivot at the lantern's top centre.
