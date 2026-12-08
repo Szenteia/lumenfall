@@ -1,5 +1,9 @@
 # Termékterv
 
+## Hajtincsek járási mozgása · 2026-12-08
+
+A négyirányú kalandozó hajvégei a meglévő járási ciklusban legfeljebb egy helyi pixelt mozdulnak. A hajtövek és az arc rögzítettek; álláskor és támadáskor az eredeti fejrajz marad. Nincs új időzítő, asset, függőség vagy mentésváltozás. A főágra kerülés és az élesítés külön művelet.
+
 ## Alapélmény
 
 Stratégiai, megszakítható expedíciók. Saját kalandozó és céhkincstár. A játékos azzal versenyez, milyen értéket képes kimenteni a közös napi labirintusból. Kezdetben aszinkron verseny: nem szükséges egyszerre online lenni, és bármikor megállítható a játék. Élő PvP csak külön módként, későbbi döntés alapján.
